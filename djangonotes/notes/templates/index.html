@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Django Notes</title>
+  </head>
+  <body>
+    <h1>My Notes</h1>
+    <form method="POST">
+      {% csrf_token %}
+      <textarea name="content" placeholder="Write your note here..."></textarea
+      ><br />
+      <button type="submit">Add Note</button>
+    </form>
+
+    <ul>
+      {% for note in notes %}
+      <li>
+        {{ note.content }}
+        <a href="{% url 'delete_note' note.id %}">[delete]</a>
+      </li>
+      {% empty %}
+      <li>No notes yet.</li>
+      {% endfor %}
+    </ul>
+  </body>
+</html>
